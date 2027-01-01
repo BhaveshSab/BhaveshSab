@@ -2,10 +2,9 @@
 """Sync assets/contributions.svg with live GitHub contribution data.
 
 Needs a token in GH_TOKEN or GITHUB_TOKEN.
-The script picks the year GitHub shows by default (the one with more
-contributions between the current year and the previous year), rebuilds the
-heatmap, and bumps ?v= in README.md (and preview.html if present) so GitHub
-serves the new image.
+Uses the same rolling "last year" calendar that GitHub shows on the profile,
+rebuilds the heatmap, and bumps ?v= in README.md (and preview.html if present)
+so GitHub serves the new image.
 """
 import datetime
 import json
@@ -30,9 +29,9 @@ PALETTE = {
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
           "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
-QUERY = """query($login:String!,$from:DateTime!,$to:DateTime!){
+QUERY = """query($login:String!){
   user(login:$login){
-    contributionsCollection(from:$from,to:$to){
+    contributionsCollection{
       contributionCalendar{
         totalContributions
         weeks{ contributionDays{ date contributionCount contributionLevel } }
@@ -58,23 +57,14 @@ def gql(query, variables):
         data = json.load(resp)
     if data.get("errors"):
         sys.exit("GraphQL error: " + json.dumps(data["errors"]))
-    cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    return cal
-
-
-def get_year(year):
-    return gql(QUERY, {
-        "login": LOGIN,
-        "from": "%d-01-01T00:00:00Z" % year,
-        "to": "%d-12-31T23:59:59Z" % year,
-    })
+    return data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
 
 
 def parse_date(s):
     return datetime.date.fromisoformat(s)
 
 
-def build_svg(old_svg, year, cal):
+def build_svg(old_svg, cal):
     head = old_svg[: old_svg.index("</style>\n") + len("</style>\n")]
     total = cal["totalContributions"]
     weeks = cal["weeks"]
@@ -88,16 +78,16 @@ def build_svg(old_svg, year, cal):
             by_cell[(col, row)] = d
             days.append(d)
 
-    # Month labels at the first week of each month.
+    # Month labels at the first week that starts a full month.
     first_col = {}
     for (col, row), d in sorted(by_cell.items()):
-        m = int(d["date"][5:7])
-        if m not in first_col:
-            first_col[m] = col
+        dt = parse_date(d["date"])
+        if dt.day == 1:
+            first_col[dt.strftime("%Y-%m")] = col
     labels = []
-    for m in sorted(first_col):
-        x = 128 + 16.5 * first_col[m] + 1
-        txt = MONTHS[m - 1].capitalize()
+    for key in sorted(first_col):
+        x = 128 + 16.5 * first_col[key] + 1
+        txt = MONTHS[int(key[5:7]) - 1].capitalize()
         labels.append(
             '<text x="%.1f" y="166" class="m" font-size="12" font-weight="600" '
             'fill="#8a96b4">%s</text>' % (x, txt)
@@ -130,16 +120,20 @@ def build_svg(old_svg, year, cal):
     best = max([d["contributionCount"] for d in days] or [0])
     d1 = parse_date(days[0]["date"])
     d2 = parse_date(days[-1]["date"])
-    title = "%d CONTRIBUTIONS IN %d" % (total, year)
+    title = "%d CONTRIBUTIONS IN THE LAST YEAR" % total
     span = "%d %s %d - %d %s %d" % (
         d1.day, MONTHS[d1.month - 1], d1.year, d2.day, MONTHS[d2.month - 1], d2.year
     )
 
     head = re.sub(
-        r'aria-label="[^"]*"', 'aria-label="GitHub contribution graph: %s"' % title.lower(), head
+        r'aria-label="[^"]*"',
+        'aria-label="GitHub contribution graph: %d contributions in the last year"' % total,
+        head,
     )
     head = re.sub(
-        r"<title>[^<]*</title>", "<title>GitHub contribution graph: %s</title>" % title.lower(), head
+        r"<title>[^<]*</title>",
+        "<title>GitHub contribution graph: %d contributions in the last year</title>" % total,
+        head,
     )
 
     body = [
@@ -186,17 +180,10 @@ def bump_version(path):
 
 
 def main():
-    today = datetime.datetime.now(datetime.timezone.utc).date()
-    prev = get_year(today.year - 1)
-    curr = get_year(today.year)
-    if curr["totalContributions"] > prev["totalContributions"]:
-        year, cal = today.year, curr
-    else:
-        year, cal = today.year - 1, prev
-
+    cal = gql(QUERY, {"login": LOGIN})
     with open(SVG_PATH, encoding="utf-8", newline="") as f:
         old = f.read()
-    svg, title, active, best = build_svg(old, year, cal)
+    svg, title, active, best = build_svg(old, cal)
     if svg == old:
         print("No change. %s (%d active days, best day %d)" % (title, active, best))
         return

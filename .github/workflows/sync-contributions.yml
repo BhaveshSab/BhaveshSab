@@ -2,11 +2,15 @@ name: Sync contributions graph
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: sync-contributions
+  cancel-in-progress: false
 
 jobs:
   sync:
