@@ -3,12 +3,12 @@
 **Full Stack Developer & AI Engineer** — B.Tech Electrical Engineering, Punjab Engineering College (PEC), Chandigarh (May 2028).
 Full Stack Developer Intern at Kagnus Engineering Network (Oct–Nov 2026).
 
-<p><a href="https://bhaveshsabnani.tech"><img src="./assets/hero.svg?v=2" alt="Intro"></a></p>
-<p><a href="https://bhaveshsabnani.tech"><img src="./assets/about-life.svg?v=2" alt="About"></a></p>
-<p><a href="https://github.com/BhaveshSab?tab=repositories"><img src="./assets/stack.svg?v=4" alt="Stack"></a></p>
-<p><a href="https://www.linkedin.com/in/bhavesh-sabnani-256946372/"><img src="./assets/id-dashboard.svg?v=2" alt="ID"></a></p>
-<p><a href="https://github.com/BhaveshSab?tab=overview"><img src="./assets/contributions.svg?v=2" alt="Contributions"></a></p>
-<p><a href="https://bhaveshsabnani.tech"><img src="./assets/connect.svg?v=3" alt="Connect"></a></p>
+<p><a href="#"><img src="./assets/hero.svg?v=2" alt="Intro"></a></p>
+<p><a href="#"><img src="./assets/about-life.svg?v=2" alt="About"></a></p>
+<p><a href="#"><img src="./assets/stack.svg?v=5" alt="Stack"></a></p>
+<p><a href="#"><img src="./assets/id-dashboard.svg?v=2" alt="ID"></a></p>
+<p><a href="#"><img src="./assets/contributions.svg?v=3" alt="Contributions"></a></p>
+<p><a href="#"><img src="./assets/connect.svg?v=3" alt="Connect"></a></p>
 
 ## Projects
 
