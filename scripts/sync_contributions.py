@@ -180,7 +180,7 @@ def bump_version(path):
     )
     if n:
         with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(new)
+            f.write(new)
     return n
 
 
