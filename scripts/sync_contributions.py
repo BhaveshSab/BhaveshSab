@@ -89,8 +89,8 @@ def build_svg(old_svg, cal):
         x = 128 + 16.5 * first_col[key] + 1
         txt = MONTHS[int(key[5:7]) - 1].capitalize()
         labels.append(
-            '<text x="%.1f" y="166" class="m" font-size="12" font-weight="600" '
-            'fill="#8a96b4">%s</text>' % (x, txt)
+            '<text x="%.1f" y="166" class="m" font-size="12.5" font-weight="600" '
+            'fill="#aab6d3">%s</text>' % (x, txt)
         )
 
     # Heatmap cells, 7 rows per week column.
@@ -120,7 +120,7 @@ def build_svg(old_svg, cal):
     best = max([d["contributionCount"] for d in days] or [0])
     d1 = parse_date(days[0]["date"])
     d2 = parse_date(days[-1]["date"])
-    title = "%d CONTRIBUTIONS IN THE LAST YEAR" % total
+    title = "{:,} CONTRIBUTIONS IN THE LAST YEAR".format(total)
     span = "%d %s %d - %d %s %d" % (
         d1.day, MONTHS[d1.month - 1], d1.year, d2.day, MONTHS[d2.month - 1], d2.year
     )
@@ -140,24 +140,24 @@ def build_svg(old_svg, cal):
         '<rect width="1120" height="414" fill="#070b16"/>',
         '<rect width="1120" height="414" fill="url(#cc-dots)"/>',
         '<circle cx="1080" cy="30" r="220" fill="#247bff" opacity="0.05"/>',
-        '<text x="64" y="48" class="m" font-size="13" font-weight="600" fill="#7fb2ff" letter-spacing="2.6">04 / CONTRIBUTIONS</text>',
+        '<text x="64" y="48" class="m" font-size="14" font-weight="600" fill="#8fc2ff" letter-spacing="2.4">04 / CONTRIBUTIONS</text>',
         '<g class="cc-title"><text x="64" y="100" font-size="40" font-weight="700" fill="#eef2fb" letter-spacing="-0.8">%s</text></g>' % title,
         '<rect x="64" y="114" width="58" height="4" rx="2" fill="#ff354f"/>',
         '<rect x="64" y="136" width="992" height="240" rx="18" fill="#0b1224" stroke="url(#cc-line)" stroke-width="1.4"/>',
         "".join(labels),
-        '<text x="116" y="206" text-anchor="end" class="m" font-size="11.5" fill="#8a96b4">Mon</text>'
-        '<text x="116" y="239" text-anchor="end" class="m" font-size="11.5" fill="#8a96b4">Wed</text>'
-        '<text x="116" y="272" text-anchor="end" class="m" font-size="11.5" fill="#8a96b4">Fri</text>',
+        '<text x="116" y="206" text-anchor="end" class="m" font-size="12.5" fill="#b7c4dd">Mon</text>'
+        '<text x="116" y="239" text-anchor="end" class="m" font-size="12.5" fill="#b7c4dd">Wed</text>'
+        '<text x="116" y="272" text-anchor="end" class="m" font-size="12.5" fill="#b7c4dd">Fri</text>',
         "<g>" + "".join(cells) + "</g>",
         '<rect x="912" y="322" width="14" height="14" rx="3" fill="#161b22" class="lg" style="animation-delay:0.00s"/>'
         '<rect x="929" y="322" width="14" height="14" rx="3" fill="#0e4429" class="hot lg" style="animation-delay:0.20s"/>'
         '<rect x="946" y="322" width="14" height="14" rx="3" fill="#006d32" class="hot lg" style="animation-delay:0.40s"/>'
         '<rect x="963" y="322" width="14" height="14" rx="3" fill="#26a641" class="hot lg" style="animation-delay:0.60s"/>'
         '<rect x="980" y="322" width="14" height="14" rx="3" fill="#39d353" class="hot lg" style="animation-delay:0.80s"/>',
-        '<text x="118" y="334" class="m" font-size="11.5" fill="#8a96b4">%d ACTIVE DAYS \u00b7 BEST DAY %d</text>' % (active, best),
-        '<text x="874" y="334" text-anchor="end" class="m" font-size="11.5" fill="#8a96b4">Less</text>',
-        '<text x="1014" y="334" text-anchor="start" class="m" font-size="11.5" fill="#8a96b4">More</text>',
-        '<text x="64" y="398" class="m" font-size="10.5" fill="#5d6b8a" letter-spacing="1">SOURCE \u00b7 GITHUB CONTRIBUTION CALENDAR \u00b7 %s</text>' % span,
+        '<text x="118" y="334" class="m" font-size="12.5" font-weight="600" fill="#c3cfe8">%d ACTIVE DAYS \u00b7 BEST DAY %d</text>' % (active, best),
+        '<text x="874" y="334" text-anchor="end" class="m" font-size="12" fill="#b7c4dd">Less</text>',
+        '<text x="1014" y="334" text-anchor="start" class="m" font-size="12" fill="#b7c4dd">More</text>',
+        '<text x="64" y="398" class="m" font-size="12" fill="#9fb0d0" letter-spacing="0.8">SOURCE \u00b7 GITHUB CONTRIBUTION CALENDAR \u00b7 %s</text>' % span,
         "</svg>\n",
     ]
     return head + "\n".join(body), title, active, best
