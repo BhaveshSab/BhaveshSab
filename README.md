@@ -4,8 +4,8 @@
 Full Stack Developer Intern at Kagnus Engineering Network (Oct–Nov 2026).
 
 <p><a href="#"><img src="./assets/hero.svg?v=2" alt="Intro"></a></p>
-<p><a href="#"><img src="./assets/about-life.svg?v=2" alt="About"></a></p>
-<p><a href="#"><img src="./assets/stack.svg?v=5" alt="Stack"></a></p>
+<p><a href="#"><img src="./assets/about-life.svg?v=3" alt="About"></a></p>
+<p><a href="#"><img src="./assets/stack.svg?v=6" alt="Stack"></a></p>
 <p><a href="#"><img src="./assets/id-dashboard.svg?v=2" alt="ID"></a></p>
 <p><a href="#"><img src="./assets/contributions.svg?v=4" alt="Contributions"></a></p>
 <p><a href="#"><img src="./assets/connect.svg?v=3" alt="Connect"></a></p>
