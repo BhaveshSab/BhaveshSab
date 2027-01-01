@@ -65,7 +65,12 @@ def parse_date(s):
 
 
 def build_svg(old_svg, cal):
-    head = old_svg[: old_svg.index("</style>\n") + len("</style>\n")]
+    marker = old_svg.index("</style>")
+    head = old_svg[: marker + len("</style>")]
+    if old_svg.startswith("\r\n", marker + len("</style>")):
+        head += "\r\n"
+    elif old_svg.startswith("\n", marker + len("</style>")):
+        head += "\n"
     total = cal["totalContributions"]
     weeks = cal["weeks"]
 
@@ -166,7 +171,7 @@ def build_svg(old_svg, cal):
 def bump_version(path):
     if not os.path.exists(path):
         return None
-    with open(path, encoding="utf-8", newline="") as f:
+    with open(path, encoding="utf-8") as f:
         text = f.read()
     new, n = re.subn(
         r"(assets/contributions\.svg\?v=)(\d+)",
@@ -174,21 +179,21 @@ def bump_version(path):
         text,
     )
     if n:
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            f.write(new)
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(new)
     return n
 
 
 def main():
     cal = gql(QUERY, {"login": LOGIN})
-    with open(SVG_PATH, encoding="utf-8", newline="") as f:
+    with open(SVG_PATH, encoding="utf-8") as f:
         old = f.read()
     svg, title, active, best = build_svg(old, cal)
     if svg == old:
         print("No change. %s (%d active days, best day %d)" % (title, active, best))
         return
 
-    with open(SVG_PATH, "w", encoding="utf-8", newline="") as f:
+    with open(SVG_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(svg)
     readme_n = bump_version(os.path.join(ROOT, "README.md"))
     preview_n = bump_version(os.path.join(ROOT, "preview.html"))
