@@ -5,10 +5,10 @@ Full Stack Developer Intern at Kagnus Engineering Network (Oct–Nov 2026).
 
 ![Intro](./assets/hero.svg?v=2)
 ![About](./assets/about-life.svg?v=2)
-![Stack](./assets/stack.svg?v=2)
+![Stack](./assets/stack.svg?v=3)
 ![ID](./assets/id-dashboard.svg?v=2)
 ![Contributions](./assets/contributions.svg?v=2)
-![Connect](./assets/connect.svg?v=2)
+![Connect](./assets/connect.svg?v=3)
 
 ## Projects
 
@@ -31,13 +31,13 @@ Full Stack Developer Intern at Kagnus Engineering Network (Oct–Nov 2026).
 ## Connect
 
 <p align="center">
-  <a href="https://github.com/BhaveshSab"><img src="./assets/btn-github.svg?v=1" alt="GitHub" height="46"></a>
-  <a href="https://www.linkedin.com/in/bhavesh-sabnani-256946372/"><img src="./assets/btn-linkedin.svg?v=1" alt="LinkedIn" height="46"></a>
-  <a href="https://bhaveshsabnani.tech"><img src="./assets/btn-portfolio.svg?v=1" alt="Portfolio" height="46"></a>
+  <a href="https://github.com/BhaveshSab"><img src="./assets/btn-github.svg?v=2" alt="GitHub" height="56"></a>
+  <a href="https://www.linkedin.com/in/bhavesh-sabnani-256946372/"><img src="./assets/btn-linkedin.svg?v=2" alt="LinkedIn" height="56"></a>
+  <a href="https://bhaveshsabnani.tech"><img src="./assets/btn-portfolio.svg?v=2" alt="Portfolio" height="56"></a>
 </p>
 <p align="center">
-  <a href="https://www.instagram.com/bhaveshsab184"><img src="./assets/btn-instagram.svg?v=1" alt="Instagram" height="46"></a>
-  <a href="mailto:bhavesh.sabnani2005@gmail.com"><img src="./assets/btn-email.svg?v=1" alt="Email" height="46"></a>
+  <a href="https://www.instagram.com/bhaveshsab184"><img src="./assets/btn-instagram.svg?v=2" alt="Instagram" height="56"></a>
+  <a href="mailto:bhavesh.sabnani2005@gmail.com"><img src="./assets/btn-email.svg?v=2" alt="Email" height="56"></a>
 </p>
 
 - GitHub: [github.com/BhaveshSab](https://github.com/BhaveshSab)
