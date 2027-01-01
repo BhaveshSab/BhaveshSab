@@ -31,11 +31,11 @@
 <p><a href="https://github.com/BhaveshSab/VendorBridge-kagnus">Code</a> · <a href="https://vendor-bridge-kagnus.vercel.app">Live</a></p>
 </td>
 <td width="33%" valign="top">
-<h3><a href="https://github.com/BhaveshSab/OpenClaw">OpenClaw</a></h3>
-<p><b>Self-hosted autonomous AI agent platform.</b> Orchestrates multi-model LLMs inside Docker containers.</p>
-<p><b>Why it matters:</b> keeps agent runs private, portable, and under your own control.</p>
-<p><code>TypeScript</code> <code>Docker</code> <code>LLMs</code> <code>Agents</code></p>
-<p><a href="https://github.com/BhaveshSab/OpenClaw">Code</a></p>
+<h3><a href="https://github.com/BhaveshSab/auditlens">AuditLens</a></h3>
+<p><b>Evidence-grounded AI policy reviewer.</b> MCP server with 6 read-only tools, hybrid search (PostgreSQL full-text + pgvector), a refusal gate, and verbatim citations.</p>
+<p><b>Why it matters:</b> 88.2% single-agent accuracy on 558 rows, 0 wrong safety verdicts across 153 injection rows, and 118 passing tests.</p>
+<p><code>Python</code> <code>MCP</code> <code>PostgreSQL</code> <code>pgvector</code></p>
+<p><a href="https://github.com/BhaveshSab/auditlens">Code</a> · <a href="https://www.bhaveshsabnani.tech/auditlens/">Live</a></p>
 </td>
 </tr>
 </table>
