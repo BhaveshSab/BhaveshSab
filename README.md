@@ -40,7 +40,7 @@
 </tr>
 </table>
 
-<p><a href="#"><img src="./assets/contributions.svg?v=10" alt="Contributions"></a></p>
+<p><a href="#"><img src="./assets/contributions.svg?v=11" alt="Contributions"></a></p>
 
 ## Certifications & achievements
 
